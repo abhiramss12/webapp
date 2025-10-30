@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.name }}! (Role: {{ user.role }})</p>
+{% if user.role == 'admin' %}
+<p>You are an Admin. You can manage users and restaurants.</p>
+{% elif user.role == 'restaurant' %}
+<p>You are a Restaurant Owner. You can add menu items.</p>
+{% else %}
+<p>You are a Customer. Browse menus and order food.</p>
+{% endif %}
+{% endblock %}
